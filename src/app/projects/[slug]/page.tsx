@@ -1,6 +1,6 @@
 import { LayoutProject } from "components/projects/LayoutProject";
 import { PhotoGallery } from "components/projects/PhotoGallery";
-import { getPostBySlug } from "components/projects/projects-service2";
+import { getPostBySlug } from "components/projects/get_post_by_slug";
 import React from "react";
 import { PROJECTS } from "src/projects.generated";
 import "github-markdown-css/github-markdown.css";
