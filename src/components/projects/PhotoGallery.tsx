@@ -77,58 +77,65 @@ export function PhotoGallery(props: { photoUrls: string[] }) {
         onClose={() => setIsOpen(false)}
         aria-label={`Media ${selectedIndex + 1} of ${photoUrls.length}`}
       >
-        <div className="relative h-full w-full">
-          {isOpen && (isVideo(photoUrls[selectedIndex])
-            ? (
-              <video
-                className={styles.image}
-                src={photoUrls[selectedIndex]}
-                autoPlay
-                muted
-                playsInline
-                controls
-                key={photoUrls[selectedIndex]}
-              />
-            )
-            : (
-              <img
-                className={styles.image}
-                src={photoUrls[selectedIndex]}
-                alt={`Project photo ${selectedIndex + 1} of ${photoUrls.length}`}
-                loading="lazy"
-              />
-            ))}
-          <button
-            className="absolute right-0 top-0 m-2 h-10 w-10 rounded-full bg-black/70 text-2xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
-            type="button"
-            onClick={() => dialogRef.current?.close()}
-            aria-label="Close photo"
+        <div className="flex h-full w-full flex-col">
+          <div
+            className="relative flex min-h-0 flex-1 items-center justify-center"
+            onClick={event => {
+              if (event.target === event.currentTarget) dialogRef.current?.close();
+            }}
           >
-            &times;
-          </button>
-          {photoUrls.length > 1 && (
-            <>
-              <button
-                className="absolute left-0 top-1/2 ml-2 h-12 w-10 -translate-y-1/2 rounded bg-black/70 text-3xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
-                type="button"
-                onClick={() => moveSelection(-1)}
-                aria-label="Previous photo"
-              >
-                &lsaquo;
-              </button>
-              <button
-                className="absolute right-0 top-1/2 mr-2 h-12 w-10 -translate-y-1/2 rounded bg-black/70 text-3xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
-                type="button"
-                onClick={() => moveSelection(1)}
-                aria-label="Next photo"
-              >
-                &rsaquo;
-              </button>
-            </>
-          )}
-          <p className="absolute bottom-0 left-1/2 mb-2 -translate-x-1/2 rounded bg-black/70 px-3 py-1 text-sm text-white">
-            {selectedIndex + 1} / {photoUrls.length}
-          </p>
+            {isOpen && (isVideo(photoUrls[selectedIndex])
+              ? (
+                <video
+                  className={styles.image}
+                  src={photoUrls[selectedIndex]}
+                  autoPlay
+                  muted
+                  playsInline
+                  controls
+                  key={photoUrls[selectedIndex]}
+                />
+              )
+              : (
+                <img
+                  className={styles.image}
+                  src={photoUrls[selectedIndex]}
+                  alt={`Project photo ${selectedIndex + 1} of ${photoUrls.length}`}
+                  loading="lazy"
+                />
+              ))}
+            <button
+              className="absolute right-0 top-0 m-2 h-10 w-10 rounded-full bg-black/70 text-2xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
+              type="button"
+              onClick={() => dialogRef.current?.close()}
+              aria-label="Close photo"
+            >
+              &times;
+            </button>
+            {photoUrls.length > 1 && (
+              <>
+                <button
+                  className="absolute left-0 top-1/2 ml-2 h-12 w-10 -translate-y-1/2 rounded bg-black/70 text-3xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
+                  type="button"
+                  onClick={() => moveSelection(-1)}
+                  aria-label="Previous photo"
+                >
+                  &lsaquo;
+                </button>
+                <button
+                  className="absolute right-0 top-1/2 mr-2 h-12 w-10 -translate-y-1/2 rounded bg-black/70 text-3xl text-white hover:bg-black focus:outline-none focus:ring-2 focus:ring-white"
+                  type="button"
+                  onClick={() => moveSelection(1)}
+                  aria-label="Next photo"
+                >
+                  &rsaquo;
+                </button>
+              </>
+            )}
+            <p className="absolute bottom-0 left-1/2 mb-2 -translate-x-1/2 rounded bg-black/70 px-3 py-1 text-sm text-white">
+              {selectedIndex + 1} / {photoUrls.length}
+            </p>
+          </div>
         </div>
       </dialog>
     </section>

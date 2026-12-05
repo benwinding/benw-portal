@@ -14,6 +14,10 @@ export function GetProjectsAll() {
   return projectsOrdered;
 }
 
+export function GetProjectBySlug(slug: string): Project | undefined {
+  return PROJECTS.find(p => p.slug === slug);
+}
+
 type FilterObj = {
   years: number[] | undefined;
   tags: string[] | undefined;

@@ -5,7 +5,7 @@ import util from "util";
 import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
-import { PROJECTS } from "src/projects.generated";
+import { GetProjectBySlug } from "./projects-service";
 
 const readFile = util.promisify(fs.readFile);
 
@@ -25,7 +25,7 @@ export const getPostBySlug = async (slug: string) => {
     .process(matterResult.content);
   const contentHtml = processedContent.toString();
 
-  const metadata = PROJECTS.find(p => p.slug === slug);
+  const metadata = GetProjectBySlug(slug);
 
   return { slug, contentHtml, metadata };
 };
