@@ -7,6 +7,7 @@ export const projectSchema = z
     slug: z.string().trim().min(1),
     name: z.string().trim().min(1),
     year: z.number().int(),
+    priority: z.number().optional(),
     tags: z.array(z.string().trim().min(1)).min(1),
     description: z.string().trim().min(1),
     article_link: z.string().optional(),

@@ -118,32 +118,10 @@ export const TAGS = [
 
 export const PROJECTS: Project[] = [
   {
-    "slug": "chopping_board_gabi",
-    "name": "Chopping Board for Gabi",
-    "year": 2026,
-    "tags": [
-      "craft",
-      "chopping-board",
-      "wood-working"
-    ],
-    "description": "My first chopping board! made for Gabi's Birthday",
-    "thumbnail": "/images/_resized/IMG_4572.jpg",
-    "gallery": [
-      "/images/IMG_4561.jpeg",
-      "/images/IMG_4562.jpeg",
-      "/images/IMG_4563.jpeg",
-      "/images/IMG_4564.jpeg",
-      "/images/IMG_4565.jpeg",
-      "/images/IMG_4568.jpeg",
-      "/images/IMG_4569.jpeg",
-      "/images/IMG_4571.jpeg",
-      "/images/IMG_4572.jpeg"
-    ]
-  },
-  {
     "slug": "benched",
     "name": "The Opposing Views Bench",
     "year": 2026,
+    "priority": 10,
     "tags": [
       "craft",
       "bench",
@@ -295,6 +273,29 @@ export const PROJECTS: Project[] = [
       "/images/benched-ig-novatechcet-05.jpg": "Photo: @dwellssmith / @novatechcet",
       "/images/benched-ig-designbywbl-06.jpg": "Photo: @designbywbl"
     }
+  },
+  {
+    "slug": "chopping_board_gabi",
+    "name": "Chopping Board for Gabi",
+    "year": 2026,
+    "tags": [
+      "craft",
+      "chopping-board",
+      "wood-working"
+    ],
+    "description": "My first chopping board! made for Gabi's Birthday",
+    "thumbnail": "/images/_resized/IMG_4572.jpg",
+    "gallery": [
+      "/images/IMG_4561.jpeg",
+      "/images/IMG_4562.jpeg",
+      "/images/IMG_4563.jpeg",
+      "/images/IMG_4564.jpeg",
+      "/images/IMG_4565.jpeg",
+      "/images/IMG_4568.jpeg",
+      "/images/IMG_4569.jpeg",
+      "/images/IMG_4571.jpeg",
+      "/images/IMG_4572.jpeg"
+    ]
   },
   {
     "slug": "tiny_printer_table",

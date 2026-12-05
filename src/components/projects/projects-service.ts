@@ -10,7 +10,11 @@ export enum ProjectOrderType {
 }
 
 export function GetProjectsAll() {
-  const projectsOrdered = orderBy(PROJECTS, ["year", "name"], ["desc", "asc"]);
+  const projectsOrdered = orderBy(
+    PROJECTS,
+    ["year", project => project.priority ?? 0, "name"],
+    ["desc", "desc", "asc"],
+  );
   return projectsOrdered;
 }
 
