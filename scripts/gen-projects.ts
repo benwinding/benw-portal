@@ -38,8 +38,8 @@ const projects = orderBy(
       throw error;
     }
   }),
-  ["year", "name"],
-  ["desc", "asc"],
+  ["year", project => project.priority ?? 0, "name"],
+  ["desc", "desc", "asc"],
 );
 
 function arrsToUnique(values: (string[] | undefined)[]) {
