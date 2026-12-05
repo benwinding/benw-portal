@@ -3,6 +3,7 @@
   max-width: none;
   height: min(92vh, 900px);
   max-height: none;
+  margin: auto;
   padding: 0;
   border: 0;
   background: transparent;

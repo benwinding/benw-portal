@@ -10,8 +10,8 @@
     "yarn": ">=1.22.0"
   },
   "scripts": {
-    "dev": "NODE_OPTIONS=\"--max_old_space_size=4096 --inspect\" next dev",
-    "start": "next dev",
+    "dev": "NODE_OPTIONS=\"--max_old_space_size=4096 --inspect\" next dev --webpack",
+    "start": "next dev --webpack",
     "clean": "rm -rf dist .cache .next",
     "build": "yarn clean && yarn build-gen-projects && next build --webpack",
     "build-gen-projects": "tsx ./scripts/gen-projects.ts",
