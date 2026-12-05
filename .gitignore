@@ -17,3 +17,6 @@ package-lock.json
 
 sw.*
 *.DS_Store*
+
+# playwright mcp artifacts
+.playwright-mcp/

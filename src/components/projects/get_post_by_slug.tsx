@@ -5,7 +5,7 @@ import util from "util";
 import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import { PhotoGallery } from "./PhotoGallery";
-import { GetProjectBySlug } from "./projects-service";
+import { Project, projectSchema } from "./project_schema";
 
 const readFile = util.promisify(fs.readFile);
 
@@ -24,17 +24,20 @@ export const getPostBySlug = async (slug: string) => {
   const fullPath = getSourcePath(slug);
   const fileContents = await readFile(fullPath, "utf8");
 
-  // Frontmatter is parsed into the generated project data, so just strip it here.
+  // Frontmatter is the source of truth for the project page. Parse it directly
+  // (rather than reading the generated list) so galleries and other metadata
+  // stay in sync while editing MDX in dev.
   const matterResult = matter(fileContents);
-  const metadata = GetProjectBySlug(slug);
+  const metadata = projectSchema.parse({ slug, ...matterResult.data }) as Project;
 
   const components = {
-    Gallery: ({ name }: { name: string }) => (
-      <PhotoGallery
-        photoUrls={metadata?.galleries?.[name] ?? []}
-        descriptions={metadata?.gallery_descriptions}
-      />
-    ),
+    Gallery: ({ name }: { name: string }) => {
+      const photoUrls = metadata.galleries?.[name] ?? [];
+      if (photoUrls.length === 0) {
+        console.warn(`[projects] Gallery "${name}" is empty or undefined in ${slug}.mdx`);
+      }
+      return <PhotoGallery photoUrls={photoUrls} descriptions={metadata.gallery_descriptions} />;
+    },
   };
 
   const { content } = await compileMDX({

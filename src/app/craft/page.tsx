@@ -62,7 +62,10 @@ function CraftProjectItem(props: { project: Project }) {
           </div>
         </div>
       </div>
-      <MiniGalleryPreview name={props.project.name} photoUrls={props.project.gallery} />
+      <MiniGalleryPreview
+        name={props.project.name}
+        photoUrls={props.project.gallery ?? Object.values(props.project.galleries ?? {}).flat()}
+      />
     </div>
   );
 }
