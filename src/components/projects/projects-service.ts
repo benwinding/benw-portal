@@ -1,7 +1,10 @@
 import { orderBy } from "lodash";
 import { PROJECTS } from "../../projects.generated";
 
-export type Project = (typeof PROJECTS)[number];
+export type Project = (typeof PROJECTS)[number] & {
+  galleries?: Record<string, string[]>;
+  gallery_descriptions?: Record<string, string>;
+};
 
 export enum ProjectOrderType {
   NAME = "name",

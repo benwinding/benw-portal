@@ -8,11 +8,40 @@ const PROJECTS_DIR = path.join(__dirname, "../src/projects");
 // Path to the projects.json file
 const PROJECTS_TS_TARGET = path.join(__dirname, "../src/projects.generated.ts");
 
-const mdFileNames = fs.readdirSync(PROJECTS_DIR);
+const mdFileNames = fs
+  .readdirSync(PROJECTS_DIR)
+  .filter(fileName => /\.(md|mdx)$/.test(fileName));
+
+function validateProject(slug, data) {
+  const requiredFields = ["name", "year", "tags", "description", "thumbnail"];
+  for (const field of requiredFields) {
+    if (data[field] == null) {
+      throw new Error(`Project "${slug}" is missing required frontmatter field "${field}"`);
+    }
+  }
+  if (typeof data.name !== "string" || !data.name.trim()) {
+    throw new Error(`Project "${slug}" must have a non-empty "name" string`);
+  }
+  if (!Number.isInteger(data.year)) {
+    throw new Error(`Project "${slug}" must have an integer "year"`);
+  }
+  if (
+    !Array.isArray(data.tags) || data.tags.length === 0
+    || data.tags.some(tag => typeof tag !== "string" || !tag.trim())
+  ) {
+    throw new Error(`Project "${slug}" must have a non-empty "tags" array of strings`);
+  }
+  if (typeof data.description !== "string" || !data.description.trim()) {
+    throw new Error(`Project "${slug}" must have a non-empty "description" string`);
+  }
+  if (typeof data.thumbnail !== "string" || !data.thumbnail.trim()) {
+    throw new Error(`Project "${slug}" must have a non-empty "thumbnail" string`);
+  }
+}
 
 const projectsAll = mdFileNames.map(fileName => {
-  // Remove ".md" from file name to get slug
-  const slug = fileName.replace(/\.md$/, "");
+  // Remove ".md" or ".mdx" from file name to get slug
+  const slug = fileName.replace(/\.(md|mdx)$/, "");
 
   // Read markdown file as string
   const fullPath = path.join(PROJECTS_DIR, fileName);
@@ -20,6 +49,7 @@ const projectsAll = mdFileNames.map(fileName => {
 
   // Use gray-matter to parse the post metadata section
   const matterResult = matter(fileContents);
+  validateProject(slug, matterResult.data);
   return { slug, ...matterResult.data };
 });
 

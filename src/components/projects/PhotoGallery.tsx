@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 
 import styles from "./PhotoGallery.module.css";
 
-export function PhotoGallery(props: { photoUrls: string[] }) {
-  const { photoUrls } = props;
+export function PhotoGallery(props: { photoUrls: string[]; descriptions?: Record<string, string> }) {
+  const { photoUrls, descriptions } = props;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isOpen, setIsOpen] = useState(false);
@@ -35,6 +35,8 @@ export function PhotoGallery(props: { photoUrls: string[] }) {
 
   if (photoUrls.length === 0) return null;
 
+  const currentDescription = descriptions?.[photoUrls[selectedIndex]];
+
   return (
     <section className="my-6" aria-label="Photo gallery">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -60,7 +62,7 @@ export function PhotoGallery(props: { photoUrls: string[] }) {
                 <img
                   className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-105"
                   src={photoUrl}
-                  alt={`Project photo ${index + 1}`}
+                  alt={descriptions?.[photoUrl] || `Project photo ${index + 1}`}
                   loading="lazy"
                 />
               )}
@@ -100,7 +102,7 @@ export function PhotoGallery(props: { photoUrls: string[] }) {
                 <img
                   className={styles.image}
                   src={photoUrls[selectedIndex]}
-                  alt={`Project photo ${selectedIndex + 1} of ${photoUrls.length}`}
+                  alt={currentDescription || `Project photo ${selectedIndex + 1} of ${photoUrls.length}`}
                   loading="lazy"
                 />
               ))}
@@ -132,10 +134,22 @@ export function PhotoGallery(props: { photoUrls: string[] }) {
                 </button>
               </>
             )}
-            <p className="absolute bottom-0 left-1/2 mb-2 -translate-x-1/2 rounded bg-black/70 px-3 py-1 text-sm text-white">
-              {selectedIndex + 1} / {photoUrls.length}
-            </p>
+            {!currentDescription && (
+              <p className="absolute bottom-0 left-1/2 mb-2 -translate-x-1/2 rounded bg-black/70 px-3 py-1 text-sm text-white">
+                {selectedIndex + 1} / {photoUrls.length}
+              </p>
+            )}
           </div>
+          {currentDescription && (
+            <div className="flex shrink-0 items-center justify-between gap-4 bg-black/80 px-3 py-2 text-white">
+              <p className="min-w-0 flex-1 text-xs leading-snug sm:text-sm" title={currentDescription}>
+                {currentDescription}
+              </p>
+              <p className="shrink-0 text-xs tabular-nums sm:text-sm">
+                {selectedIndex + 1} / {photoUrls.length}
+              </p>
+            </div>
+          )}
         </div>
       </dialog>
     </section>

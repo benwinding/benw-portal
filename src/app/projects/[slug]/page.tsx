@@ -16,18 +16,21 @@ type PageInitialProps = {
 const Page = async (props: PageInitialProps) => {
   const item = await getPostBySlug(props.params.slug);
   const markdownRendered = (
-    <article
-      className="markdown-body w-full mx-auto pt-4"
-      dangerouslySetInnerHTML={{ __html: item.contentHtml }}
-    >
+    <article className="markdown-body w-full mx-auto pt-4">
+      {item.content}
     </article>
   );
-  const gallery = item.metadata.gallery != null
-    ? <PhotoGallery photoUrls={item.metadata.gallery} />
+  const legacyGallery = item.metadata.gallery != null && item.metadata.galleries == null
+    ? (
+      <PhotoGallery
+        photoUrls={item.metadata.gallery}
+        descriptions={item.metadata.gallery_descriptions}
+      />
+    )
     : null;
   return <LayoutProject project={item.metadata} >
     {markdownRendered}
-    {gallery}
+    {legacyGallery}
   </LayoutProject>;
 };
 export default Page;
