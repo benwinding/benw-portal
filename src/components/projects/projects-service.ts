@@ -1,10 +1,8 @@
 import { orderBy } from "lodash";
 import { PROJECTS } from "../../projects.generated";
+import type { Project } from "./project_schema";
 
-export type Project = (typeof PROJECTS)[number] & {
-  galleries?: Record<string, string[]>;
-  gallery_descriptions?: Record<string, string>;
-};
+export type { Project };
 
 export enum ProjectOrderType {
   NAME = "name",
@@ -12,8 +10,7 @@ export enum ProjectOrderType {
 }
 
 export function GetProjectsAll() {
-  const projectsAll: Project[] = PROJECTS;
-  const projectsOrdered = orderBy(projectsAll, ["year", "name"], ["desc", "asc"]);
+  const projectsOrdered = orderBy(PROJECTS, ["year", "name"], ["desc", "asc"]);
   return projectsOrdered;
 }
 

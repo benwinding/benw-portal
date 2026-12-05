@@ -10,7 +10,7 @@
     "start": "next dev",
     "test": "yarn jest",
     "build": "yarn clean && yarn build-gen-projects && next build",
-    "build-gen-projects": "node ./scripts/gen-projects.js",
+    "build-gen-projects": "tsx ./scripts/gen-projects.ts",
     "build-3d": "yarn webpack -c ./public/3d/webpack.config.js",
     "build-sitemap": "next-sitemap --config ./next-sitemap.config.mjs",
     "deploy": "dokku-pages deploy -g dokku@benwinding.com:portal -d dist --minimal --allow-cors '.+\\.benwinding.com|localhost:.+'",
@@ -63,6 +63,7 @@
     "svg-inline-loader": "^0.8.2",
     "svgo-loader": "^3.0.0",
     "ts-jest": "29.1.2",
+    "tsx": "^4.23.15",
     "typescript": "5.4.3"
   },
   "resolutions": {
