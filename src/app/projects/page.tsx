@@ -4,7 +4,6 @@ import { AddFilterEvent, CardProject } from "components/projects/components/Card
 import { ProjectFilterValue } from "components/projects/ProjectsFilter";
 import { OrderChangedEvent } from "components/projects/ProjectsOrder";
 import { RainbowText } from "components/RainbowText";
-import Head from "next/head";
 import React from "react";
 
 const projectsAll = GetProjectsAll();
@@ -62,13 +61,6 @@ export default function Page() {
 
   return (
     <>
-      <Head>
-        <title>Home</title>
-        <meta property="og:image" content="/imgur/orqq5jB.jpg"></meta>
-        <meta property="og:title" content="Home - Ben Winding"></meta>
-        <meta property="og:description" content="A web developer from Adelaide, South Australia."></meta>
-      </Head>
-
       <RainbowText text="Projects" />
       <div className="flex flex-col md:flex-row items-start">
         <div className="md:w-64 w-full pb-2 pr-0 md:pr-2">

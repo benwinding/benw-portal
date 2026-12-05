@@ -20,7 +20,7 @@ function getSourcePath(slug: string) {
   throw new Error(`No .md or .mdx file found for project "${slug}"`);
 }
 
-export const getPostBySlug = async (slug: string) => {
+async function readProjectSource(slug: string) {
   const fullPath = getSourcePath(slug);
   const fileContents = await readFile(fullPath, "utf8");
 
@@ -29,6 +29,17 @@ export const getPostBySlug = async (slug: string) => {
   // stay in sync while editing MDX in dev.
   const matterResult = matter(fileContents);
   const metadata = projectSchema.parse({ slug, ...matterResult.data }) as Project;
+
+  return { matterResult, metadata };
+}
+
+export const getProjectMetadata = async (slug: string): Promise<Project> => {
+  const { metadata } = await readProjectSource(slug);
+  return metadata;
+};
+
+export const getPostBySlug = async (slug: string) => {
+  const { matterResult, metadata } = await readProjectSource(slug);
 
   const components = {
     Gallery: ({ name }: { name: string }) => {

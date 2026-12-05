@@ -1,9 +1,7 @@
 /* ./styles/globals.css */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import url("/fonts/font.css");
+@import "tailwindcss";
+@config "../../tailwind.config.js";
 
 /* https://stackoverflow.com/a/65211073/2419584 */
 * {

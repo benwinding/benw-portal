@@ -1,6 +1,7 @@
+import { getPostBySlug, getProjectMetadata } from "components/projects/get_post_by_slug";
 import { LayoutProject } from "components/projects/LayoutProject";
 import { PhotoGallery } from "components/projects/PhotoGallery";
-import { getPostBySlug } from "components/projects/get_post_by_slug";
+import type { Metadata } from "next";
 import React from "react";
 import { PROJECTS } from "src/projects.generated";
 import "github-markdown-css/github-markdown.css";
@@ -10,11 +11,29 @@ type PageParams = {
 };
 
 type PageInitialProps = {
-  params: PageParams;
+  params: Promise<PageParams>;
 };
 
+export async function generateMetadata(props: PageInitialProps): Promise<Metadata> {
+  const { slug } = await props.params;
+  const project = await getProjectMetadata(slug);
+  const title = `${project.name} - Ben Winding`;
+
+  return {
+    title,
+    description: project.description,
+    openGraph: {
+      type: "article",
+      title,
+      description: project.description,
+      images: [project.thumbnail],
+    },
+  };
+}
+
 const Page = async (props: PageInitialProps) => {
-  const item = await getPostBySlug(props.params.slug);
+  const { slug } = await props.params;
+  const item = await getPostBySlug(slug);
   const markdownRendered = (
     <article className="markdown-body w-full mx-auto pt-4">
       {item.content}
@@ -28,10 +47,12 @@ const Page = async (props: PageInitialProps) => {
       />
     )
     : null;
-  return <LayoutProject project={item.metadata} >
-    {markdownRendered}
-    {legacyGallery}
-  </LayoutProject>;
+  return (
+    <LayoutProject project={item.metadata}>
+      {markdownRendered}
+      {legacyGallery}
+    </LayoutProject>
+  );
 };
 export default Page;
 

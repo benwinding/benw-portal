@@ -10,11 +10,11 @@ type PageParams = {
 };
 
 type PageInitialProps = {
-  params: PageParams;
+  params: Promise<PageParams>;
 };
 
 const Page = async (props: PageInitialProps) => {
-  const slug = props.params.slug;
+  const { slug } = await props.params;
 
   const { allResults, allTags } = await fetchAllResults();
   const slugLabel = allTags.find(tag => makePathSafe(tag) === slug);

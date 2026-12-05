@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import React from "react";
 import "./global.css";
 import "../../public/fonts/font.css";
 import { Header } from "components/Header";
+
+const SITE_URL = (process.env.SITE_URL || "https://benwinding.com").replace(/\/$/, "");
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+};
 
 export default function MyApp(props: React.PropsWithChildren) {
   return (

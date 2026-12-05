@@ -1,9 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
-  experimental: {
-    appDir: true,
-  },
   pageExtensions: ["js", "jsx", "md", "ts", "tsx"],
   output: "export",
   distDir: "dist",
@@ -20,12 +17,8 @@ const nextConfig = {
             plugins: [
               {
                 name: "preset-default",
-                params: {
-                  overrides: {
-                    removeViewBox: false,
-                  },
-                },
               },
+              "removeTitle",
             ],
           },
         },

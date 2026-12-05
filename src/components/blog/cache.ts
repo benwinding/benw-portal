@@ -1,9 +1,12 @@
 // lib/cache.js
 
-import flatCache from "flat-cache";
+import { create } from "flat-cache";
 import path from "path";
 
-const cache = flatCache.load("resultDetailsCache", path.resolve(".cache"));
+const cache = create({
+  cacheId: "resultDetailsCache",
+  cacheDir: path.resolve(".cache"),
+});
 
 export function getCachedData(key: string): any {
   return cache.getKey(key);
