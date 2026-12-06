@@ -1,8 +1,8 @@
 :HL["/_next/static/css/a22d4803cb0981c8.css","style"]
-:HL["/_next/static/css/4666edbaa5cbc900.css","style"]
+:HL["/_next/static/css/46b6c8d05fcdf382.css","style"]
 :HL["/_next/static/css/c4a7b3ee874663d6.css","style"]
 :HL["/imgur/projects/_resized/i2euh1eb2h1e.jpg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"benwinding.com","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":96,"c":"$Q2"}]]
-0:{"b":"TXMrVv0SkNEjjHDIvLA_E","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"nQESuCMnTuw_BJK89Uia9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
