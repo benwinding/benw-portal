@@ -129,6 +129,12 @@ export const PROJECTS: Project[] = [
     ],
     "description": "My bench for Adelaide Design Week - BENCHED - two opposing seats sharing an armrest.",
     "thumbnail": "/images/_resized/IMG_0824.JPG",
+    "preview_images": [
+      "/images/IMG_4888.jpeg",
+      "/images/IMG_4912.jpeg",
+      "/images/IMG_0821.JPG",
+      "/images/benched-opening-45.jpg"
+    ],
     "galleries": {
       "sketches": [
         "/images/IMG_5168.jpeg",
@@ -295,6 +301,12 @@ export const PROJECTS: Project[] = [
       "/images/IMG_4569.jpeg",
       "/images/IMG_4571.jpeg",
       "/images/IMG_4572.jpeg"
+    ],
+    "preview_images": [
+      "/images/IMG_4561.jpeg",
+      "/images/IMG_4562.jpeg",
+      "/images/IMG_4569.jpeg",
+      "/images/IMG_4571.jpeg"
     ]
   },
   {
@@ -311,6 +323,12 @@ export const PROJECTS: Project[] = [
     "description": "I made a cute little table for my printer!",
     "thumbnail": "/images/_resized/IMG_4553.jpg",
     "gallery": [
+      "/images/IMG_4555.jpeg",
+      "/images/IMG_4554.jpeg",
+      "/images/IMG_4553.jpeg",
+      "/images/IMG_4552.jpeg"
+    ],
+    "preview_images": [
       "/images/IMG_4555.jpeg",
       "/images/IMG_4554.jpeg",
       "/images/IMG_4553.jpeg",
@@ -346,6 +364,12 @@ export const PROJECTS: Project[] = [
       "/images/IMG_3031.jpeg",
       "/images/IMG_3033.jpeg",
       "/images/IMG_3034.MOV.mp4"
+    ],
+    "preview_images": [
+      "/images/IMG_3008.jpeg",
+      "/images/IMG_3009.JPG",
+      "/images/IMG_3030.jpeg",
+      "/images/IMG_3031.jpeg"
     ]
   },
   {
@@ -413,6 +437,12 @@ export const PROJECTS: Project[] = [
       "/images/IMG_3415.MOV.mp4",
       "/images/IMG_4035.jpg",
       "/images/IMG_4054.jpg"
+    ],
+    "preview_images": [
+      "/images/IMG_3278.jpg",
+      "/images/IMG_3280.jpg",
+      "/images/IMG_3414.jpg",
+      "/images/IMG_4035.jpg"
     ]
   },
   {
@@ -449,6 +479,12 @@ export const PROJECTS: Project[] = [
       "/images/IMG_3114.jpeg",
       "/images/IMG_3150.jpeg",
       "/images/IMG_3107.jpeg"
+    ],
+    "preview_images": [
+      "/images/IMG_3075.jpeg",
+      "/images/IMG_3076.jpeg",
+      "/images/IMG_3114.jpeg",
+      "/images/IMG_3150.jpeg"
     ]
   },
   {
@@ -742,6 +778,12 @@ export const PROJECTS: Project[] = [
       "/imgur/WQ6rfv0.jpg",
       "/imgur/9AfYXBa.jpg",
       "/imgur/Az7aLG1.jpg"
+    ],
+    "preview_images": [
+      "/imgur/LGSvqZ4.jpg",
+      "/imgur/6oaP4uP.jpg",
+      "/imgur/WQ6rfv0.jpg",
+      "/imgur/9AfYXBa.jpg"
     ]
   },
   {

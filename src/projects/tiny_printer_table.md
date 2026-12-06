@@ -9,6 +9,11 @@ tags:
   - wood-working
 description: I made a cute little table for my printer!
 thumbnail: /images/_resized/IMG_4553.jpg
+preview_images:
+  - /images/IMG_4555.jpeg
+  - /images/IMG_4554.jpeg
+  - /images/IMG_4553.jpeg
+  - /images/IMG_4552.jpeg
 gallery:
   - /images/IMG_4555.jpeg
   - /images/IMG_4554.jpeg

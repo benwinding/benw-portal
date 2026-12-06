@@ -7,6 +7,8 @@ import dayjs from "dayjs";
 import Link from "next/link";
 import React from "react";
 
+type FourPhotoUrls = [string, string, string, string];
+
 export default function Page() {
   return (
     <div className="flex flex-col gap-6 pt-2">
@@ -43,6 +45,7 @@ function CraftProjects() {
 
 function CraftProjectItem(props: { project: Project }) {
   const { tags, href, date } = project2Result(props.project);
+  const previewUrls = getPreviewUrls(props.project);
   return (
     <div className="relative p-2 border-2 border-gray-200 rounded-lg hover:bg-cyan-400 hover:bg-opacity-50 hover:border-cyan-400 focus-within:bg-red-200">
       <MultiLink href={href} className="absolute inset-0">
@@ -62,26 +65,25 @@ function CraftProjectItem(props: { project: Project }) {
           </div>
         </div>
       </div>
-      <MiniGalleryPreview
-        name={props.project.name}
-        photoUrls={props.project.gallery ?? Object.values(props.project.galleries ?? {}).flat()}
-      />
+      {previewUrls && <MiniGalleryPreview name={props.project.name} photoUrls={previewUrls} />}
     </div>
   );
 }
 
-function MiniGalleryPreview(props: { name: string; photoUrls?: string[] }) {
-  if (!props.photoUrls?.length) {
-    return null;
+function getPreviewUrls(project: Project): FourPhotoUrls | undefined {
+  const previewImages = project.preview_images?.length ? project.preview_images : undefined;
+  const source = previewImages ?? project.gallery ?? Object.values(project.galleries ?? {}).flat();
+  const jpgUrls = source.filter(url => !isVideo(url));
+  if (jpgUrls.length < 4) {
+    return undefined;
   }
-  const jpgUrls = props.photoUrls.filter(url => !isVideo(url));
-  const galleryPreviewUrls = jpgUrls.length > 4
-    ? [...jpgUrls.slice(0, 2), ...jpgUrls.slice(-3, -1)]
-    : jpgUrls;
+  return [jpgUrls[0], jpgUrls[1], jpgUrls[2], jpgUrls[3]];
+}
 
+function MiniGalleryPreview(props: { name: string; photoUrls: FourPhotoUrls }) {
   return (
     <div className="mt-2 grid grid-cols-3 gap-1 md:grid-cols-4" aria-label={`${props.name} photos`}>
-      {galleryPreviewUrls.map((photoUrl, index) => (
+      {props.photoUrls.map((photoUrl, index) => (
         <img
           className={`h-32 md:h-auto md:aspect-square w-full rounded object-cover ${
             index === 3 ? "col-span-3 md:col-span-1" : ""

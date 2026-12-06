@@ -8,6 +8,11 @@ tags:
   - wood-working
 description: We made our fence wavey!
 thumbnail: /images/_resized/IMG_3150.jpg
+preview_images:
+  - /images/IMG_3075.jpeg
+  - /images/IMG_3076.jpeg
+  - /images/IMG_3114.jpeg
+  - /images/IMG_3150.jpeg
 gallery:
   - /images/IMG_3075.jpeg
   - /images/IMG_3076.jpeg

@@ -7,6 +7,11 @@ tags:
   - wood-working
 description: My first chopping board! made for Gabi's Birthday
 thumbnail: /images/_resized/IMG_4572.jpg
+preview_images:
+  - /images/IMG_4561.jpeg
+  - /images/IMG_4562.jpeg
+  - /images/IMG_4569.jpeg
+  - /images/IMG_4571.jpeg
 gallery:
   - /images/IMG_4561.jpeg
   - /images/IMG_4562.jpeg

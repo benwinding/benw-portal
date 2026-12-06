@@ -7,6 +7,11 @@ tags:
   - wood-working
 description: I made a cute little chariot for my niece n newphew
 thumbnail: /images/_resized/IMG_3031.jpg
+preview_images:
+  - /images/IMG_3008.jpeg
+  - /images/IMG_3009.JPG
+  - /images/IMG_3030.jpeg
+  - /images/IMG_3031.jpeg
 gallery:
   - /images/IMG_3008.jpeg
   - /images/IMG_3009.JPG

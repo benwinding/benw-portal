@@ -16,6 +16,7 @@ export const projectSchema = z
     presentation_link: z.string().optional(),
     thumbnail: z.string().trim().min(1),
     gallery: imageListSchema.optional(),
+    preview_images: imageListSchema.optional(),
     galleries: z.record(z.string(), imageListSchema).optional(),
     gallery_descriptions: z.record(z.string(), z.string()).optional(),
     tools: z.array(z.string()).optional(),

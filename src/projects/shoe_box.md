@@ -7,6 +7,11 @@ tags:
   - wood-working
 description: We needed a place for our shoes, so I made one.
 thumbnail: /images/_resized/IMG_3414.jpg
+preview_images:
+  - /images/IMG_3278.jpg
+  - /images/IMG_3280.jpg
+  - /images/IMG_3414.jpg
+  - /images/IMG_4035.jpg
 gallery:
   - /images/IMG_3278.jpg
   - /images/IMG_3280.jpg
