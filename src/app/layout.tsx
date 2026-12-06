@@ -5,9 +5,27 @@ import "../../public/fonts/font.css";
 import { Header } from "components/Header";
 
 const SITE_URL = (process.env.SITE_URL || "https://benwinding.com").replace(/\/$/, "");
+const SITE_DESCRIPTION =
+  "Welcome to my website! a place to explore my strange and wonderful projects of varying utility and novelty";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  title: "Ben Winding",
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Ben Winding",
+    title: "Ben Winding",
+    description: SITE_DESCRIPTION,
+    images: ["/imgur/orqq5jB.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ben Winding",
+    description: SITE_DESCRIPTION,
+    images: ["/imgur/orqq5jB.jpg"],
+  },
 };
 
 export default function MyApp(props: React.PropsWithChildren) {

@@ -1,6 +1,7 @@
 import { cachedFetchAllBlogPosts } from "components/blog/serverFetchAllBlogPosts";
 import { ResultsList } from "components/search/ResultsList";
 import { blog2Result, makePathSafe, project2Result } from "components/search/SearchResult";
+import type { Metadata } from "next";
 import React from "react";
 import { PROJECTS, TAGS } from "src/projects.generated";
 import { HeadingTag } from "./HeadingTag";
@@ -12,6 +13,23 @@ type PageParams = {
 type PageInitialProps = {
   params: Promise<PageParams>;
 };
+
+export async function generateMetadata(props: PageInitialProps): Promise<Metadata> {
+  const { slug } = await props.params;
+  const { allTags } = await fetchAllResults();
+  const label = allTags.find(tag => makePathSafe(tag) === slug) ?? slug;
+  const description = `Projects and blog posts tagged "${label}" by Ben Winding.`;
+
+  return {
+    title: `Tag: ${label} - Ben Winding`,
+    description,
+    openGraph: {
+      title: `Tag: ${label} - Ben Winding`,
+      description,
+      images: ["/imgur/orqq5jB.jpg"],
+    },
+  };
+}
 
 const Page = async (props: PageInitialProps) => {
   const { slug } = await props.params;

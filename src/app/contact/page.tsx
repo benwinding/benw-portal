@@ -1,6 +1,19 @@
 import { CardContact, Contact } from "components/CardContact";
 import { RainbowText } from "components/RainbowText";
+import type { Metadata } from "next";
 import React from "react";
+
+const DESCRIPTION = "Get in touch with Ben Winding by email, GitHub, LinkedIn, or social media.";
+
+export const metadata: Metadata = {
+  title: "Contact - Ben Winding",
+  description: DESCRIPTION,
+  openGraph: {
+    title: "Contact - Ben Winding",
+    description: DESCRIPTION,
+    images: ["/imgur/orqq5jB.jpg"],
+  },
+};
 
 const socials: Contact[] = [
   {

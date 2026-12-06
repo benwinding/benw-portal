@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import React from "react";
 
+const DESCRIPTION = "Software, Design, and 3D projects by Ben Winding.";
+
 export const metadata: Metadata = {
-  title: "Home",
+  title: "Projects - Ben Winding",
+  description: DESCRIPTION,
   openGraph: {
+    title: "Projects - Ben Winding",
+    description: DESCRIPTION,
     images: ["/imgur/orqq5jB.jpg"],
-    title: "Home - Ben Winding",
-    description: "A web developer from Adelaide, South Australia.",
   },
 };
 
